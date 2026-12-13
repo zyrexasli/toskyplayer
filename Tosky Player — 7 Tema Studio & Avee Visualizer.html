@@ -1,0 +1,2297 @@
+<!-- =========================================================================
+     TOSKY PLAYER — 7 TEMA STUDIO, AVEE VISUALIZER & 9:16 VIDEO RENDERER
+     Dibuat oleh : toskyofc
+     Saluran WA  : https://whatsapp.com/channel/0029Vb9we7oDTkJy8NhxRh0D
+     ========================================================================= -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tosky Player — 7 Tema & Avee Visualizer Studio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0e0e11;
+      color: #ffffff;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .btn-press {
+      transition: transform 0.14s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-press:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-card {
+      animation: popIn 0.2s ease-out forwards;
+    }
+
+    /* =========================================================
+       GAYA 7 TEMPLATE TEMA WIDGET (BERJARAK AMAN DARI TEPI LAYAR)
+       ========================================================= */
+    .widget-shell {
+      width: 100%;
+      max-width: 350px;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-radius 0.25s ease;
+    }
+
+    /* 1. iOS Dark Matte (Default) */
+    .theme-ios-dark {
+      background: rgba(20, 20, 23, 0.88);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-radius: 38px;
+      color: #ffffff;
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    }
+
+    /* 2. iOS Frosted Light */
+    .theme-ios-light {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-radius: 38px;
+      color: #111113;
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+    }
+
+    /* 3. Spotify Card */
+    .theme-spotify {
+      background: linear-gradient(165deg, rgba(24, 24, 27, 0.94) 0%, rgba(12, 12, 14, 0.96) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 26px;
+      color: #ffffff;
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(29, 185, 84, 0.22) inset;
+    }
+
+    /* 4. Vinyl Record */
+    .theme-vinyl {
+      background: rgba(18, 18, 21, 0.86);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-radius: 34px;
+      color: #ffffff;
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.09) inset;
+    }
+
+    /* 5. Cassette Retro */
+    .theme-cassette {
+      background: linear-gradient(180deg, rgba(34, 31, 29, 0.92) 0%, rgba(20, 18, 17, 0.95) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 24px;
+      color: #f5f0e6;
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(245, 194, 107, 0.2) inset;
+    }
+
+    /* 6. Minimalist Glass */
+    .theme-minimal {
+      background: transparent;
+      border-radius: 28px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 7. Avee Player Visualizer */
+    .theme-avee {
+      background: rgba(13, 14, 18, 0.85);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-radius: 34px;
+      color: #ffffff;
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(56, 189, 248, 0.2) inset;
+    }
+
+    /* Custom Range Slider untuk Volume, Speed & Equalizer */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(128, 128, 128, 0.28);
+      height: 5px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: currentColor;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border: none;
+      border-radius: 50%;
+      background: currentColor;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Piringan Hitam Vinyl Berputar */
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(circle at center, #111113 0px, #111113 3px, #1f1f24 4px, #111113 6px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Scrollbar tersembunyi untuk bar pemilih tema */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between relative">
+
+  <!-- =========================================================
+       1. LATAR BELAKANG BLUR PENUH (AMBIENT BLURRED BACKGROUND)
+       ========================================================= -->
+  <div class="fixed inset-0 -z-10 overflow-hidden bg-neutral-950 pointer-events-none">
+    <img
+      id="bgBlurImage"
+      alt=""
+      class="w-full h-full object-cover scale-125 blur-[48px] brightness-[0.58] saturate-125 transition-all duration-500"
+    />
+    <video
+      id="bgBlurVideo"
+      muted
+      loop
+      playsinline
+      class="hidden w-full h-full object-cover scale-125 blur-[48px] brightness-[0.58] saturate-125"
+    ></video>
+    <div id="bgTintOverlay" class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/15 to-black/50 transition-colors duration-300"></div>
+  </div>
+
+  <!-- =========================================================
+       2. POP-UP MODAL KUNCI SALURAN WHATSAPP
+       ========================================================= -->
+  <div
+    id="unlockModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 flex items-center justify-center px-5 bg-black/75 backdrop-blur-md transition-opacity duration-200"
+  >
+    <div class="modal-card w-full max-w-[350px] rounded-3xl border border-white/15 bg-neutral-900/95 p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 mx-auto mb-3.5 rounded-full bg-white/10 flex items-center justify-center text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <h2 id="modalTitle" class="text-base font-bold tracking-tight text-white">
+        Tosky Player
+      </h2>
+      <p class="text-xs text-white/65 mt-1.5 leading-relaxed">
+        Gabung saluran WhatsApp terlebih dahulu untuk membuka 7 tema studio, Avee Player visualizer, equalizer, & render video HD.
+      </p>
+
+      <div class="mt-5 space-y-2.5">
+        <a
+          id="unlockChannelBtn"
+          href="https://whatsapp.com/channel/0029Vb9we7oDTkJy8NhxRh0D"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-press w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white text-neutral-950 text-xs font-semibold hover:bg-neutral-200 transition"
+        >
+          <span>Gabung Saluran</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+
+        <button
+          id="continueBtn"
+          type="button"
+          disabled
+          class="btn-press w-full px-4 py-2.5 rounded-2xl border border-white/15 text-xs font-medium text-white/40 cursor-not-allowed transition"
+        >
+          Lanjutkan ke Tosky Player (Klik Gabung Dulu)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFIKASI HALUS (Pengganti alert())
+       ========================================================= -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200"
+  >
+    <div id="toastText" class="px-4 py-2 rounded-full bg-neutral-900/95 text-white border border-white/15 text-xs font-medium shadow-xl backdrop-blur-md">
+      Notifikasi
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY PROSES RENDER VIDEO 9:16
+       ========================================================= -->
+  <div
+    id="renderOverlay"
+    class="fixed inset-0 z-50 hidden flex-col items-center justify-center px-6 bg-black/85 backdrop-blur-md text-center"
+  >
+    <div class="w-full max-w-[330px] rounded-3xl bg-neutral-900 border border-white/15 p-6 shadow-2xl">
+      <div class="w-10 h-10 mx-auto mb-3 rounded-full border-2 border-white/20 border-t-white animate-spin"></div>
+      <h3 class="text-sm font-semibold text-white">Merender Video 9:16 HD...</h3>
+      <p id="renderStatusText" class="text-xs text-white/60 mt-1">
+        Merekam latar blur & tema aktif (0%)
+      </p>
+
+      <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden mt-4">
+        <div id="renderProgressFill" class="h-full bg-white w-0 transition-all duration-150"></div>
+      </div>
+
+      <button
+        id="cancelRenderBtn"
+        type="button"
+        class="btn-press mt-4 w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white/80 transition"
+      >
+        Hentikan & Simpan Sekarang
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. BAR PEMILIH 7 TEMPLATE TEMA DI BAGIAN ATAS LAYAR
+       ========================================================= -->
+  <header class="w-full max-w-[460px] mx-auto px-4 pt-3.5 pb-1 z-20">
+    <div id="themeSelectorBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
+  </header>
+
+  <!-- =========================================================
+       4. AREA TENGAH: KARTU WIDGET DENGAN JARAK AMAN DARI TEPI LAYAR
+       ========================================================= -->
+  <main class="flex-1 flex flex-col items-center justify-center px-6 sm:px-8 pt-2 pb-28">
+
+    <!-- KARTU WIDGET UTAMA -->
+    <section
+      id="widgetCard"
+      aria-label="Tosky Music Widget"
+      class="widget-shell theme-ios-dark p-5 sm:p-6"
+    >
+      <!-- =====================================================
+           A. MODE ARTWORK STANDAR (iOS Dark, iOS Light, Spotify, Minimal, Avee)
+           ===================================================== -->
+      <div id="standardArtworkBox" class="relative w-full aspect-square rounded-[22px] overflow-hidden bg-neutral-800 shadow-lg mb-4 transition-transform duration-75">
+        <img
+          id="coverImage"
+          alt="Album Cover"
+          class="w-full h-full object-cover"
+        />
+        <video
+          id="coverVideo"
+          muted
+          loop
+          playsinline
+          class="hidden w-full h-full object-cover"
+        ></video>
+
+        <!-- Overlay Spectrum Avee Player di bagian bawah cover saat tema 'avee' aktif -->
+        <canvas
+          id="aveeLiveCanvas"
+          width="320"
+          height="110"
+          class="hidden absolute bottom-0 left-0 right-0 w-full h-[34%] pointer-events-none"
+        ></canvas>
+      </div>
+
+      <!-- =====================================================
+           B. MODE VINYL RECORD (Piringan Hitam Berputar)
+           ===================================================== -->
+      <div id="vinylArtworkBox" class="hidden relative w-full aspect-square items-center justify-center mb-4">
+        <div
+          id="vinylRotor"
+          class="vinyl-disc relative w-[88%] h-[88%] rounded-full flex items-center justify-center p-2"
+        >
+          <!-- Highlight kilau piringan hitam -->
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none"></div>
+          <!-- Label Cover Bulat di Tengah Vinyl -->
+          <div class="relative w-[54%] h-[54%] rounded-full overflow-hidden border-2 border-neutral-800 shadow-inner">
+            <img id="vinylCoverImg" alt="" class="w-full h-full object-cover" />
+            <video id="vinylCoverVid" muted loop playsinline class="hidden w-full h-full object-cover"></video>
+          </div>
+          <!-- Lubang Tengah Piringan -->
+          <div class="absolute w-3.5 h-3.5 rounded-full bg-neutral-950 border border-white/25"></div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           C. MODE CASSETTE RETRO (Kaset Pita Klasik)
+           ===================================================== -->
+      <div id="cassetteArtworkBox" class="hidden relative w-full aspect-[1.48/1] rounded-2xl bg-neutral-900/95 border border-amber-200/20 p-3.5 flex-col justify-between mb-4 shadow-inner overflow-hidden">
+        <!-- Latar Cover Blur Tipis di Dalam Stiker Kaset -->
+        <img id="cassetteBgImg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30 blur-[2px] pointer-events-none" />
+        <video id="cassetteBgVid" muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover opacity-30 blur-[2px] pointer-events-none"></video>
+
+        <!-- Stiker Label Atas Kaset -->
+        <div class="relative z-10 flex items-center justify-between px-2.5 py-1 rounded-lg bg-amber-100/90 text-neutral-900">
+          <span class="text-[9px] font-black tracking-widest uppercase">SIDE A • STEREO</span>
+          <span class="text-[9px] font-bold">90 MIN</span>
+        </div>
+
+        <!-- Jendela Tengah dengan Dua Gulungan Pita Berputar -->
+        <div class="relative z-10 my-auto mx-auto w-[82%] h-14 rounded-xl bg-neutral-950/90 border border-white/15 flex items-center justify-around px-4">
+          <div id="reelLeft" class="w-9 h-9 rounded-full border-2 border-dashed border-amber-200/80 flex items-center justify-center">
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-200/80"></div>
+          </div>
+          <div class="h-6 w-14 rounded bg-amber-950/60 border border-amber-400/20 flex items-center justify-center">
+            <div class="w-full h-1 bg-amber-500/50"></div>
+          </div>
+          <div id="reelRight" class="w-9 h-9 rounded-full border-2 border-dashed border-amber-200/80 flex items-center justify-center">
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-200/80"></div>
+          </div>
+        </div>
+
+        <!-- Trapesium Bawah Kaset -->
+        <div class="relative z-10 mx-auto w-[64%] h-2.5 rounded-t-md bg-neutral-800 border-t border-white/10"></div>
+      </div>
+
+      <!-- =====================================================
+           D. HEADER MERK HP, JUDUL SOUND, ARTIS — ALBUM
+           ===================================================== -->
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <!-- Baris Logo & Merk HP -->
+          <div id="deviceHeaderRow" class="flex items-center gap-1.5 opacity-60 mb-1 min-h-[15px]">
+            <span id="deviceBrandIconSlot" class="inline-flex items-center justify-center shrink-0"></span>
+            <span id="deviceLabelDisplay" class="text-[11px] font-medium tracking-tight leading-none truncate">
+              iPhone
+            </span>
+          </div>
+
+          <!-- Nama Sound + Lencana Explicit 'E' -->
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h1
+              id="songTitleDisplay"
+              class="text-[17px] font-bold tracking-tight truncate leading-snug"
+            >
+              Without Me
+            </h1>
+            <span
+              id="explicitBadge"
+              class="shrink-0 inline-flex items-center justify-center w-[15px] h-[15px] rounded-[3px] bg-current text-[9px] font-extrabold leading-none"
+            >
+              <span id="explicitLetter" class="text-neutral-950">E</span>
+            </span>
+          </div>
+
+          <!-- Nama Artis — Nama Album -->
+          <p
+            id="artistAlbumDisplay"
+            class="text-[14px] font-normal opacity-60 truncate leading-snug mt-0.5 mb-4"
+          >
+            Eminem — The Eminem Show
+          </p>
+        </div>
+
+        <!-- Ikon Love / Like khusus tema Spotify -->
+        <button
+          id="spotifyHeartBtn"
+          type="button"
+          title="Sukai Lagu"
+          class="hidden btn-press mt-4 p-1.5 text-[#1DB954] shrink-0"
+        >
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- =====================================================
+           E. PROGRESS BAR & WAKTU BERJALAN / SISA WAKTU
+           ===================================================== -->
+      <div class="mb-4">
+        <div
+          id="progressTrack"
+          class="w-full h-[6px] rounded-full bg-current/20 cursor-pointer relative overflow-hidden"
+        >
+          <div
+            id="progressFill"
+            class="h-full bg-current opacity-85 rounded-full w-0 transition-[width] duration-75"
+          ></div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] font-medium opacity-55 mt-1.5 tabular-nums">
+          <span id="currentTimeDisplay">0:00</span>
+          <span id="remainingTimeDisplay">-0:00</span>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           F. TOMBOL KONTROL UTAMA (PREV, PLAY/PAUSE, NEXT, AIRPLAY)
+           ===================================================== -->
+      <div class="relative flex items-center justify-center py-1 mb-4">
+        <div class="flex items-center justify-center gap-7">
+          <button
+            id="rewindBtn"
+            type="button"
+            title="Mundur 10 detik"
+            class="btn-press p-2 hover:opacity-80"
+          >
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z" />
+            </svg>
+          </button>
+
+          <button
+            id="playPauseBtn"
+            type="button"
+            title="Putar / Jeda"
+            class="btn-press p-2 hover:opacity-85"
+          >
+            <svg id="playIcon" class="w-9 h-9 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="pauseIcon" class="w-9 h-9 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+          </button>
+
+          <button
+            id="forwardBtn"
+            type="button"
+            title="Maju 10 detik"
+            class="btn-press p-2 hover:opacity-80"
+          >
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="airplayBtn"
+          type="button"
+          title="Output Audio"
+          class="btn-press absolute right-1 p-2 opacity-60 hover:opacity-100"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-1" />
+            <polygon points="12 15 17 21 7 21 12 15" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- =====================================================
+           G. SLIDER VOLUME BAWAH
+           ===================================================== -->
+      <div class="flex items-center gap-2.5 pt-0.5">
+        <svg class="w-3.5 h-3.5 opacity-50 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M7 9v6h4l5 5V4l-5 5H7z" />
+        </svg>
+
+        <div class="relative flex-1 flex items-center">
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.85"
+            aria-label="Volume"
+            class="studio-slider w-full"
+          />
+        </div>
+
+        <svg class="w-4 h-4 opacity-60 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Watermark Sangat Samar di Bawah Kartu -->
+    <footer id="base-footer" class="mt-4 flex items-center justify-center">
+      <a
+        id="tosky-credit"
+        href="https://whatsapp.com/channel/0029Vb9we7oDTkJy8NhxRh0D"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Base gratis oleh toskyofc"
+        class="text-[10px] tracking-wide text-white/25 hover:text-white/50 transition select-none"
+      >
+        • base by toskyofc
+      </a>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       5. FLOATING STUDIO BAR DI BAGIAN BAWAH LAYAR
+       ========================================================= -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-[460px] px-3">
+    <div class="flex items-center justify-between gap-1 p-1.5 rounded-full bg-neutral-900/90 backdrop-blur-xl border border-white/15 shadow-2xl">
+
+      <!-- 1. Upload Cover (Foto/Video) -->
+      <label
+        for="coverFileInput"
+        class="btn-press flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-2 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-medium text-white cursor-pointer truncate"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="truncate">Cover</span>
+      </label>
+      <input id="coverFileInput" type="file" accept="image/*,video/*" class="hidden" />
+
+      <!-- 2. Upload Sound (Audio) -->
+      <label
+        for="audioFileInput"
+        class="btn-press flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-2 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-medium text-white cursor-pointer truncate"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+        </svg>
+        <span class="truncate">Sound</span>
+      </label>
+      <input id="audioFileInput" type="file" accept="audio/*,video/*" class="hidden" />
+
+      <!-- 3. Ulang Sound (Loop ON/OFF) -->
+      <button
+        id="dockLoopBtn"
+        type="button"
+        title="Ulang Sound Otomatis"
+        class="btn-press inline-flex items-center justify-center gap-1 py-2.5 px-2.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-medium text-white/80 shrink-0"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span id="dockLoopText">Ulang: OFF</span>
+      </button>
+
+      <!-- 4. Edit & Studio -->
+      <button
+        id="openStudioBtn"
+        type="button"
+        class="btn-press inline-flex items-center justify-center gap-1 py-2.5 px-2.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-medium text-white shrink-0"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span>Edit</span>
+      </button>
+
+      <!-- 5. Download Video 9:16 -->
+      <button
+        id="exportVideoBtn"
+        type="button"
+        class="btn-press flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-2.5 rounded-full bg-white text-neutral-950 hover:bg-neutral-200 text-[11px] font-bold truncate"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        <span class="truncate">Video</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. MODAL STUDIO (EDIT SOUND, MERK HP, SPEED & EQUALIZER)
+       ========================================================= -->
+  <div
+    id="studioModal"
+    class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+  >
+    <div class="modal-card w-full max-w-[420px] max-h-[86vh] overflow-y-auto rounded-3xl bg-neutral-900 border border-white/15 p-5 text-white shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-bold tracking-tight">Edit Sound, Merk HP & Equalizer</h2>
+        <button
+          id="closeStudioBtn"
+          type="button"
+          class="btn-press px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium"
+        >
+          Selesai
+        </button>
+      </div>
+
+      <!-- A. PILIHAN LOGO & MERK HP -->
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <label for="brandSelect" class="text-xs font-semibold">Logo & Merk HP</label>
+          <span class="text-[10px] text-white/50">Ikut ter-render di video</span>
+        </div>
+
+        <select
+          id="brandSelect"
+          class="w-full px-3 py-2.5 rounded-xl bg-neutral-950 border border-white/15 text-xs text-white focus:outline-none focus:border-white mb-2.5"
+        ></select>
+
+        <div id="brandQuickGrid" class="grid grid-cols-3 gap-1.5 max-h-[140px] overflow-y-auto pr-0.5"></div>
+
+        <div id="customBrandWrapper" class="mt-2.5 hidden">
+          <label for="inputCustomBrand" class="block text-[11px] text-white/60 mb-1">Teks Merk / Perangkat Custom</label>
+          <input
+            id="inputCustomBrand"
+            type="text"
+            placeholder="Contoh: iPhone 15 Pro Max / ROG Phone"
+            class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-white"
+          />
+        </div>
+      </div>
+
+      <!-- B. EDIT NAMA SOUND, ARTIS, ALBUM & LENCANA [E] -->
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-3 mb-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold">Detail Lagu / Sound</span>
+          <button
+            id="toggleExplicitBtn"
+            type="button"
+            class="btn-press px-2.5 py-1 rounded-lg bg-white text-neutral-950 text-[11px] font-bold"
+          >
+            Lencana [E]: ON
+          </button>
+        </div>
+
+        <div>
+          <label for="inputSongTitle" class="block text-[11px] text-white/60 mb-1">Nama Sound (Judul)</label>
+          <input
+            id="inputSongTitle"
+            type="text"
+            value="Without Me"
+            placeholder="Masukkan nama sound..."
+            class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-white"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="inputArtistName" class="block text-[11px] text-white/60 mb-1">Nama Artis</label>
+            <input
+              id="inputArtistName"
+              type="text"
+              value="Eminem"
+              placeholder="Nama artis..."
+              class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-white"
+            />
+          </div>
+
+          <div>
+            <label for="inputAlbumName" class="block text-[11px] text-white/60 mb-1">Nama Album</label>
+            <input
+              id="inputAlbumName"
+              type="text"
+              value="The Eminem Show"
+              placeholder="Nama album..."
+              class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-white"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- C. ULANG SOUND (LOOP) -->
+      <div class="flex items-center justify-between py-2.5 px-3.5 rounded-2xl bg-white/5 border border-white/10 mb-4">
+        <div>
+          <p class="text-xs font-semibold">Ulang Sound Otomatis</p>
+          <p id="modalLoopDesc" class="text-[10px] text-white/55">Mati (Berhenti saat lagu selesai)</p>
+        </div>
+        <button
+          id="modalLoopToggleBtn"
+          type="button"
+          class="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-white/80 text-[11px] font-bold"
+        >
+          <span id="modalLoopStateText">OFF</span>
+        </button>
+      </div>
+
+      <!-- D. SPEED / SLOW & PITCH -->
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 mb-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold">Speed / Slow</span>
+          <span id="speedValueText" class="text-xs font-bold tabular-nums text-emerald-400">1.00x</span>
+        </div>
+
+        <input
+          id="speedSlider"
+          type="range"
+          min="0.5"
+          max="1.5"
+          step="0.05"
+          value="1.0"
+          class="studio-slider w-full mb-2.5"
+        />
+
+        <div class="flex items-center justify-between gap-1.5">
+          <button type="button" data-speed="0.8" class="speed-preset-btn btn-press flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium">
+            Slow 0.8x
+          </button>
+          <button type="button" data-speed="1.0" class="speed-preset-btn btn-press flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium">
+            Normal 1.0x
+          </button>
+          <button type="button" data-speed="1.25" class="speed-preset-btn btn-press flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium">
+            Fast 1.25x
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-white/10">
+          <span class="text-[11px] text-white/65">Mode Pitch (Slowed Reverb FX)</span>
+          <button
+            id="togglePitchBtn"
+            type="button"
+            class="btn-press px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold"
+          >
+            Pitch: Natural
+          </button>
+        </div>
+      </div>
+
+      <!-- E. EQUALIZER BASS & TREBLE -->
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 mb-4 space-y-3">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold">Equalizer Bass</span>
+            <span id="bassValueText" class="text-[11px] font-semibold tabular-nums">0 dB</span>
+          </div>
+          <input id="bassSlider" type="range" min="-12" max="12" step="1" value="0" class="studio-slider w-full" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold">Equalizer Treble</span>
+            <span id="trebleValueText" class="text-[11px] font-semibold tabular-nums">0 dB</span>
+          </div>
+          <input id="trebleSlider" type="range" min="-12" max="12" step="1" value="0" class="studio-slider w-full" />
+        </div>
+
+        <button
+          id="resetEqBtn"
+          type="button"
+          class="btn-press w-full py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-medium text-white/75"
+        >
+          Reset Equalizer & Speed
+        </button>
+      </div>
+
+      <button
+        id="downloadAudioBtn"
+        type="button"
+        class="btn-press w-full py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/20 text-xs font-semibold text-white"
+      >
+        Download File Audio
+      </button>
+    </div>
+  </div>
+
+  <!-- Elemen Audio Utama -->
+  <audio id="audioPlayer" preload="auto"></audio>
+
+  <!-- =========================================================
+       SCRIPT LOGIKA 7 TEMA, AVEE VISUALIZER, WEB AUDIO & RENDER VIDEO 9:16
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. KONFIGURASI 7 TEMPLATE TEMA
+    // =========================================================
+    const STUDIO_THEMES = [
+      { id: "ios-dark", name: "iOS Dark" },
+      { id: "ios-light", name: "iOS Light" },
+      { id: "spotify", name: "Spotify" },
+      { id: "vinyl", name: "Vinyl" },
+      { id: "cassette", name: "Cassette" },
+      { id: "minimal", name: "Minimal" },
+      { id: "avee", name: "Avee Visualizer" }
+    ];
+
+    // =========================================================
+    // 2. DAFTAR LENGKAP 17 LOGO & MERK HP
+    // =========================================================
+    const PHONE_BRANDS = [
+      {
+        id: "iphone",
+        name: "iPhone",
+        label: "iPhone",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.02 2.97 1.07.08 2.17-.53 2.84-1.34z"/></svg>`,
+        badgeText: ""
+      },
+      {
+        id: "samsung",
+        name: "Samsung",
+        label: "Samsung Galaxy",
+        svg: `<svg class="w-4 h-3.5" viewBox="0 0 36 16" fill="none"><ellipse cx="18" cy="8" rx="16.5" ry="6.5" stroke="currentColor" stroke-width="1.6"/><text x="18" y="10.5" text-anchor="middle" fill="currentColor" font-size="6.2" font-weight="800" font-family="Inter,sans-serif">SAMSUNG</text></svg>`,
+        badgeText: "S"
+      },
+      {
+        id: "xiaomi",
+        name: "Xiaomi",
+        label: "Xiaomi",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M7 16V9.5C7 8.67 7.67 8 8.5 8H12c.83 0 1.5.67 1.5 1.5V16h-2v-6H9v6H7zm8.5 0V8h2v8h-2z" fill="#777"/></svg>`,
+        badgeText: "mi"
+      },
+      {
+        id: "redmi",
+        name: "Redmi",
+        label: "Redmi",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15.5" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" font-family="Inter,sans-serif">R</text></svg>`,
+        badgeText: "R"
+      },
+      {
+        id: "poco",
+        name: "POCO",
+        label: "POCO",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/><text x="12" y="14.5" text-anchor="middle" fill="currentColor" font-size="6.5" font-weight="900" font-family="Inter,sans-serif">POCO</text></svg>`,
+        badgeText: "POCO"
+      },
+      {
+        id: "oppo",
+        name: "OPPO",
+        label: "OPPO",
+        svg: `<svg class="w-4 h-3.5" viewBox="0 0 32 16" fill="none"><rect x="1.5" y="2" width="29" height="12" rx="6" stroke="currentColor" stroke-width="1.6"/><text x="16" y="10.5" text-anchor="middle" fill="currentColor" font-size="7" font-weight="800" font-family="Inter,sans-serif">oppo</text></svg>`,
+        badgeText: "oppo"
+      },
+      {
+        id: "vivo",
+        name: "vivo",
+        label: "vivo",
+        svg: `<svg class="w-4 h-3.5" viewBox="0 0 30 16" fill="none"><text x="15" y="11.5" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" font-family="Inter,sans-serif">vivo</text></svg>`,
+        badgeText: "vivo"
+      },
+      {
+        id: "realme",
+        name: "realme",
+        label: "realme",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15.5" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" font-family="Inter,sans-serif">r</text></svg>`,
+        badgeText: "r"
+      },
+      {
+        id: "infinix",
+        name: "Infinix",
+        label: "Infinix",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><path d="M5 4l7 8-7 8h4l5-5.7L19 20h4l-7-8 7-8h-4l-5 5.7L9 4H5z" fill="currentColor"/></svg>`,
+        badgeText: "IX"
+      },
+      {
+        id: "tecno",
+        name: "TECNO",
+        label: "TECNO",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5h10M12 8.5v7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        badgeText: "T"
+      },
+      {
+        id: "itel",
+        name: "itel",
+        label: "itel",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15" text-anchor="middle" fill="currentColor" font-size="8.5" font-weight="800" font-family="Inter,sans-serif">itel</text></svg>`,
+        badgeText: "itel"
+      },
+      {
+        id: "rog",
+        name: "ASUS ROG",
+        label: "ROG Phone",
+        svg: `<svg class="w-4 h-3.5" viewBox="0 0 28 18" fill="none"><path d="M2 11L9 4l7 4 10-4-5 9-9-2-10 0z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+        badgeText: "ROG"
+      },
+      {
+        id: "pixel",
+        name: "Google Pixel",
+        label: "Google Pixel",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>`,
+        badgeText: "G"
+      },
+      {
+        id: "huawei",
+        name: "Huawei",
+        label: "HUAWEI",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c1.5 2.5 2 5 0 7.5-2-2.5-1.5-5 0-7.5zm-6.5 3.5c2.6 1.1 4.2 3 3.7 6.1-2.8-1.1-4.2-3.2-3.7-6.1zm13 0c.5 2.9-.9 5-3.7 6.1-.5-3.1 1.1-5 3.7-6.1zM4 13.5c2.8-.2 5 .9 5.8 3.8-2.9.2-5-.9-5.8-3.8zm16 0c-.8 2.9-2.9 4-5.8 3.8.8-2.9 3-4 5.8-3.8z"/></svg>`,
+        badgeText: "HW"
+      },
+      {
+        id: "sony",
+        name: "Sony Xperia",
+        label: "Sony Xperia",
+        svg: `<svg class="w-4 h-3.5" viewBox="0 0 32 16" fill="none"><text x="16" y="11" text-anchor="middle" fill="currentColor" font-size="8.2" font-weight="800" letter-spacing="1" font-family="serif">SONY</text></svg>`,
+        badgeText: "SONY"
+      },
+      {
+        id: "custom",
+        name: "Custom",
+        label: "My Phone",
+        svg: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round"/></svg>`,
+        badgeText: "HP"
+      },
+      {
+        id: "none",
+        name: "Tanpa Label",
+        label: "",
+        svg: ``,
+        badgeText: ""
+      }
+    ];
+
+    // =========================================================
+    // 3. STATE APLIKASI & REFERENSI ELEMEN DOM
+    // =========================================================
+    let currentThemeId = "ios-dark";
+    let selectedBrandId = "iphone";
+    let isLooping = false;
+    let isExplicit = true;
+    let playbackSpeed = 1.0;
+    let preservePitch = true;
+    let coverType = "image";
+    let currentAudioUrl = "";
+    let isExporting = false;
+    let vinylAngle = 0;
+    let lastFrameTs = performance.now();
+
+    const themeSelectorBar = document.getElementById("themeSelectorBar");
+    const widgetCard = document.getElementById("widgetCard");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    const bgBlurImage = document.getElementById("bgBlurImage");
+    const bgBlurVideo = document.getElementById("bgBlurVideo");
+    const bgTintOverlay = document.getElementById("bgTintOverlay");
+
+    const standardArtworkBox = document.getElementById("standardArtworkBox");
+    const coverImage = document.getElementById("coverImage");
+    const coverVideo = document.getElementById("coverVideo");
+    const aveeLiveCanvas = document.getElementById("aveeLiveCanvas");
+
+    const vinylArtworkBox = document.getElementById("vinylArtworkBox");
+    const vinylRotor = document.getElementById("vinylRotor");
+    const vinylCoverImg = document.getElementById("vinylCoverImg");
+    const vinylCoverVid = document.getElementById("vinylCoverVid");
+
+    const cassetteArtworkBox = document.getElementById("cassetteArtworkBox");
+    const cassetteBgImg = document.getElementById("cassetteBgImg");
+    const cassetteBgVid = document.getElementById("cassetteBgVid");
+    const reelLeft = document.getElementById("reelLeft");
+    const reelRight = document.getElementById("reelRight");
+
+    const deviceHeaderRow = document.getElementById("deviceHeaderRow");
+    const deviceBrandIconSlot = document.getElementById("deviceBrandIconSlot");
+    const deviceLabelDisplay = document.getElementById("deviceLabelDisplay");
+    const songTitleDisplay = document.getElementById("songTitleDisplay");
+    const explicitBadge = document.getElementById("explicitBadge");
+    const explicitLetter = document.getElementById("explicitLetter");
+    const artistAlbumDisplay = document.getElementById("artistAlbumDisplay");
+    const spotifyHeartBtn = document.getElementById("spotifyHeartBtn");
+
+    const progressTrack = document.getElementById("progressTrack");
+    const progressFill = document.getElementById("progressFill");
+    const currentTimeDisplay = document.getElementById("currentTimeDisplay");
+    const remainingTimeDisplay = document.getElementById("remainingTimeDisplay");
+
+    const rewindBtn = document.getElementById("rewindBtn");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const forwardBtn = document.getElementById("forwardBtn");
+    const airplayBtn = document.getElementById("airplayBtn");
+    const volumeSlider = document.getElementById("volumeSlider");
+
+    const audioFileInput = document.getElementById("audioFileInput");
+    const coverFileInput = document.getElementById("coverFileInput");
+    const dockLoopBtn = document.getElementById("dockLoopBtn");
+    const dockLoopText = document.getElementById("dockLoopText");
+
+    const studioModal = document.getElementById("studioModal");
+    const openStudioBtn = document.getElementById("openStudioBtn");
+    const closeStudioBtn = document.getElementById("closeStudioBtn");
+
+    const brandSelect = document.getElementById("brandSelect");
+    const brandQuickGrid = document.getElementById("brandQuickGrid");
+    const customBrandWrapper = document.getElementById("customBrandWrapper");
+    const inputCustomBrand = document.getElementById("inputCustomBrand");
+
+    const inputSongTitle = document.getElementById("inputSongTitle");
+    const inputArtistName = document.getElementById("inputArtistName");
+    const inputAlbumName = document.getElementById("inputAlbumName");
+    const toggleExplicitBtn = document.getElementById("toggleExplicitBtn");
+
+    const modalLoopToggleBtn = document.getElementById("modalLoopToggleBtn");
+    const modalLoopStateText = document.getElementById("modalLoopStateText");
+    const modalLoopDesc = document.getElementById("modalLoopDesc");
+
+    const speedSlider = document.getElementById("speedSlider");
+    const speedValueText = document.getElementById("speedValueText");
+    const speedPresetBtns = document.querySelectorAll(".speed-preset-btn");
+    const togglePitchBtn = document.getElementById("togglePitchBtn");
+    const bassSlider = document.getElementById("bassSlider");
+    const bassValueText = document.getElementById("bassValueText");
+    const trebleSlider = document.getElementById("trebleSlider");
+    const trebleValueText = document.getElementById("trebleValueText");
+    const resetEqBtn = document.getElementById("resetEqBtn");
+    const downloadAudioBtn = document.getElementById("downloadAudioBtn");
+
+    const exportVideoBtn = document.getElementById("exportVideoBtn");
+    const renderOverlay = document.getElementById("renderOverlay");
+    const renderStatusText = document.getElementById("renderStatusText");
+    const renderProgressFill = document.getElementById("renderProgressFill");
+    const cancelRenderBtn = document.getElementById("cancelRenderBtn");
+
+    // =========================================================
+    // 4. TOAST NOTIFIKASI HALUS
+    // =========================================================
+    const toastEl = document.getElementById("toast");
+    const toastText = document.getElementById("toastText");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastEl.classList.remove("opacity-0", "-translate-y-2");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+        toastEl.classList.add("opacity-0", "-translate-y-2");
+      }, 2200);
+    }
+
+    // =========================================================
+    // 5. ARTWORK DEFAULT CANVAS DATA URL (BEBAS CORS)
+    // =========================================================
+    function createDefaultArtwork() {
+      const c = document.createElement("canvas");
+      c.width = 600;
+      c.height = 600;
+      const g = c.getContext("2d");
+
+      const grad = g.createLinearGradient(0, 0, 600, 600);
+      grad.addColorStop(0, "#5c1111");
+      grad.addColorStop(0.5, "#8f1919");
+      grad.addColorStop(1, "#1c0808");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 600, 600);
+
+      for (let i = 0; i < 600; i += 30) {
+        g.fillStyle = i % 60 === 0 ? "rgba(0,0,0,0.22)" : "rgba(255,255,255,0.04)";
+        g.fillRect(i, 0, 15, 600);
+      }
+
+      const spot = g.createRadialGradient(300, 290, 20, 300, 290, 220);
+      spot.addColorStop(0, "rgba(255, 90, 90, 0.35)");
+      spot.addColorStop(1, "rgba(0, 0, 0, 0)");
+      g.fillStyle = spot;
+      g.fillRect(0, 0, 600, 600);
+
+      g.fillStyle = "#ffffff";
+      g.textAlign = "center";
+      g.font = "800 54px Inter, sans-serif";
+      g.fillText("TOSKY", 300, 290);
+      g.font = "600 18px Inter, sans-serif";
+      g.fillStyle = "rgba(255,255,255,0.75)";
+      g.fillText("7 TEMA & AVEE STUDIO", 300, 326);
+
+      return c.toDataURL("image/png");
+    }
+
+    const defaultArtUrl = createDefaultArtwork();
+    [coverImage, bgBlurImage, vinylCoverImg, cassetteBgImg].forEach((el) => {
+      el.src = defaultArtUrl;
+    });
+
+    // =========================================================
+    // 6. SWITCHER 7 TEMPLATE TEMA
+    // =========================================================
+    function initThemeBar() {
+      themeSelectorBar.innerHTML = "";
+      STUDIO_THEMES.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.themeId = t.id;
+        btn.className = "theme-pill btn-press shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition";
+        btn.textContent = t.name;
+        btn.addEventListener("click", () => applyTheme(t.id));
+        themeSelectorBar.appendChild(btn);
+      });
+      applyTheme("ios-dark");
+    }
+
+    function applyTheme(themeId) {
+      currentThemeId = themeId;
+
+      // Update tampilan pill tema aktif
+      document.querySelectorAll(".theme-pill").forEach((pill) => {
+        if (pill.dataset.themeId === themeId) {
+          pill.className = "theme-pill btn-press shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-neutral-950 border border-white shadow-md transition";
+        } else {
+          pill.className = "theme-pill btn-press shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-neutral-900/80 text-white/75 border border-white/15 hover:text-white backdrop-blur-md transition";
+        }
+      });
+
+      // Reset class tema pada kartu
+      widgetCard.className = `widget-shell theme-${themeId} p-5 sm:p-6`;
+
+      // Reset kontainer artwork & aksen khusus
+      standardArtworkBox.classList.remove("hidden");
+      standardArtworkBox.style.transform = "scale(1)";
+      vinylArtworkBox.classList.add("hidden");
+      vinylArtworkBox.classList.remove("flex");
+      cassetteArtworkBox.classList.add("hidden");
+      cassetteArtworkBox.classList.remove("flex");
+      aveeLiveCanvas.classList.add("hidden");
+      spotifyHeartBtn.classList.add("hidden");
+
+      // Sesuaikan warna lencana Explicit 'E' & aksen progress bar
+      explicitLetter.className = themeId === "ios-light" ? "text-white" : "text-neutral-950";
+      progressFill.style.backgroundColor = themeId === "spotify" ? "#1DB954" : "";
+      bgBlurImage.className = themeId === "ios-light"
+        ? "w-full h-full object-cover scale-125 blur-[48px] brightness-[0.88] saturate-125 transition-all duration-500"
+        : "w-full h-full object-cover scale-125 blur-[48px] brightness-[0.58] saturate-125 transition-all duration-500";
+
+      if (themeId === "spotify") {
+        spotifyHeartBtn.classList.remove("hidden");
+      } else if (themeId === "vinyl") {
+        standardArtworkBox.classList.add("hidden");
+        vinylArtworkBox.classList.remove("hidden");
+        vinylArtworkBox.classList.add("flex");
+      } else if (themeId === "cassette") {
+        standardArtworkBox.classList.add("hidden");
+        cassetteArtworkBox.classList.remove("hidden");
+        cassetteArtworkBox.classList.add("flex");
+      } else if (themeId === "avee") {
+        aveeLiveCanvas.classList.remove("hidden");
+      }
+    }
+
+    spotifyHeartBtn.addEventListener("click", () => {
+      spotifyHeartBtn.classList.toggle("opacity-40");
+      showToast(spotifyHeartBtn.classList.contains("opacity-40") ? "Dihapus dari Lagu Disukai" : "Ditambahkan ke Lagu Disukai");
+    });
+
+    // =========================================================
+    // 7. PILIHAN LOGO & MERK HP
+    // =========================================================
+    function initBrandSelector() {
+      brandSelect.innerHTML = "";
+      brandQuickGrid.innerHTML = "";
+
+      PHONE_BRANDS.forEach((brand) => {
+        const opt = document.createElement("option");
+        opt.value = brand.id;
+        opt.textContent = brand.name;
+        brandSelect.appendChild(opt);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.brandId = brand.id;
+        btn.className = "brand-chip btn-press flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 text-[11px] font-medium text-white/85 truncate text-left";
+        btn.innerHTML = `
+          <span class="shrink-0 inline-flex items-center justify-center opacity-85">${brand.svg || "•"}</span>
+          <span class="truncate">${brand.name}</span>
+        `;
+        btn.addEventListener("click", () => selectBrand(brand.id));
+        brandQuickGrid.appendChild(btn);
+      });
+
+      brandSelect.addEventListener("change", () => selectBrand(brandSelect.value));
+      inputCustomBrand.addEventListener("input", () => {
+        if (selectedBrandId === "custom") {
+          deviceLabelDisplay.textContent = inputCustomBrand.value.trim() || "My Phone";
+        }
+      });
+
+      selectBrand("iphone");
+    }
+
+    function selectBrand(brandId) {
+      selectedBrandId = brandId;
+      brandSelect.value = brandId;
+      const brand = PHONE_BRANDS.find((b) => b.id === brandId) || PHONE_BRANDS[0];
+
+      document.querySelectorAll(".brand-chip").forEach((chip) => {
+        if (chip.dataset.brandId === brandId) {
+          chip.classList.remove("border-white/10", "bg-white/5", "text-white/85");
+          chip.classList.add("border-white", "bg-white", "text-neutral-950", "font-bold");
+        } else {
+          chip.classList.remove("border-white", "bg-white", "text-neutral-950", "font-bold");
+          chip.classList.add("border-white/10", "bg-white/5", "text-white/85");
+        }
+      });
+
+      if (brandId === "none") {
+        deviceHeaderRow.classList.add("hidden");
+        customBrandWrapper.classList.add("hidden");
+      } else {
+        deviceHeaderRow.classList.remove("hidden");
+        deviceBrandIconSlot.innerHTML = brand.svg;
+
+        if (brandId === "custom") {
+          customBrandWrapper.classList.remove("hidden");
+          deviceLabelDisplay.textContent = inputCustomBrand.value.trim() || brand.label;
+        } else {
+          customBrandWrapper.classList.add("hidden");
+          deviceLabelDisplay.textContent = brand.label;
+        }
+      }
+    }
+
+    // =========================================================
+    // 8. UPDATE DETAIL SOUND, ARTIS & ALBUM
+    // =========================================================
+    function updateArtistAlbumText() {
+      const artist = inputArtistName.value.trim();
+      const album = inputAlbumName.value.trim();
+      if (artist && album) {
+        artistAlbumDisplay.textContent = `${artist} — ${album}`;
+      } else if (artist) {
+        artistAlbumDisplay.textContent = artist;
+      } else if (album) {
+        artistAlbumDisplay.textContent = album;
+      } else {
+        artistAlbumDisplay.textContent = "Unknown Artist";
+      }
+    }
+
+    inputSongTitle.addEventListener("input", () => {
+      songTitleDisplay.textContent = inputSongTitle.value.trim() || "Untitled Sound";
+    });
+    inputArtistName.addEventListener("input", updateArtistAlbumText);
+    inputAlbumName.addEventListener("input", updateArtistAlbumText);
+
+    toggleExplicitBtn.addEventListener("click", () => {
+      isExplicit = !isExplicit;
+      if (isExplicit) {
+        explicitBadge.classList.remove("hidden");
+        toggleExplicitBtn.textContent = "Lencana [E]: ON";
+      } else {
+        explicitBadge.classList.add("hidden");
+        toggleExplicitBtn.textContent = "Lencana [E]: OFF";
+      }
+    });
+
+    // =========================================================
+    // 9. WEB AUDIO API (EQUALIZER + ANALYSER AVEE + SMOOTH STREAM)
+    // =========================================================
+    let audioCtx = null;
+    let sourceNode = null;
+    let bassFilter = null;
+    let trebleFilter = null;
+    let analyserNode = null;
+    let freqData = null;
+    let recordDestNode = null;
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        audioCtx = new AudioContextClass({ latencyHint: "playback" });
+        sourceNode = audioCtx.createMediaElementSource(audioPlayer);
+
+        bassFilter = audioCtx.createBiquadFilter();
+        bassFilter.type = "lowshelf";
+        bassFilter.frequency.value = 180;
+        bassFilter.gain.value = Number(bassSlider.value);
+
+        trebleFilter = audioCtx.createBiquadFilter();
+        trebleFilter.type = "highshelf";
+        trebleFilter.frequency.value = 3200;
+        trebleFilter.gain.value = Number(trebleSlider.value);
+
+        analyserNode = audioCtx.createAnalyser();
+        analyserNode.fftSize = 128;
+        analyserNode.smoothingTimeConstant = 0.82;
+        freqData = new Uint8Array(analyserNode.frequencyBinCount);
+
+        recordDestNode = audioCtx.createMediaStreamDestination();
+
+        // Rantai audio tunggal yang bersih & anti patah-patah
+        sourceNode.connect(bassFilter);
+        bassFilter.connect(trebleFilter);
+        trebleFilter.connect(analyserNode);
+        analyserNode.connect(audioCtx.destination);
+        analyserNode.connect(recordDestNode);
+      }
+
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function applyAudioFx() {
+      audioPlayer.playbackRate = playbackSpeed;
+      if ("preservesPitch" in audioPlayer) {
+        audioPlayer.preservesPitch = preservePitch;
+      } else if ("mozPreservesPitch" in audioPlayer) {
+        audioPlayer.mozPreservesPitch = preservePitch;
+      } else if ("webkitPreservesPitch" in audioPlayer) {
+        audioPlayer.webkitPreservesPitch = preservePitch;
+      }
+
+      if (bassFilter) bassFilter.gain.value = Number(bassSlider.value);
+      if (trebleFilter) trebleFilter.gain.value = Number(trebleSlider.value);
+    }
+
+    // =========================================================
+    // 10. LOOP ANIMASI REAL-TIME (VINYL, CASSETTE & AVEE VISUALIZER)
+    // =========================================================
+    const aveeLiveCtx = aveeLiveCanvas.getContext("2d");
+
+    function updateVisualAnimations(now) {
+      const dt = Math.min(0.05, (now - lastFrameTs) / 1000);
+      lastFrameTs = now;
+
+      const playing = !audioPlayer.paused && !audioPlayer.ended;
+
+      // Putaran Vinyl & Cassette mengikuti kecepatan (Speed)
+      if (playing) {
+        vinylAngle = (vinylAngle + dt * 55 * playbackSpeed) % 360;
+        if (currentThemeId === "vinyl") {
+          vinylRotor.style.transform = `rotate(${vinylAngle}deg)`;
+        } else if (currentThemeId === "cassette") {
+          reelLeft.style.transform = `rotate(${vinylAngle * 1.4}deg)`;
+          reelRight.style.transform = `rotate(${vinylAngle * 1.4}deg)`;
+        }
+      }
+
+      // Spektrum & Denyut Beat Avee Player
+      if (currentThemeId === "avee") {
+        const cw = aveeLiveCanvas.width;
+        const ch = aveeLiveCanvas.height;
+        aveeLiveCtx.clearRect(0, 0, cw, ch);
+
+        const gradBg = aveeLiveCtx.createLinearGradient(0, 0, 0, ch);
+        gradBg.addColorStop(0, "rgba(0,0,0,0)");
+        gradBg.addColorStop(1, "rgba(0,0,0,0.78)");
+        aveeLiveCtx.fillStyle = gradBg;
+        aveeLiveCtx.fillRect(0, 0, cw, ch);
+
+        let bassEnergy = 0;
+        if (analyserNode && freqData && playing) {
+          analyserNode.getByteFrequencyData(freqData);
+          for (let b = 0; b < 6; b++) bassEnergy += freqData[b];
+          bassEnergy = bassEnergy / (6 * 255);
+        }
+
+        // Efek denyut zoom halus pada cover mengikuti hentakan bass
+        const pulseScale = 1 + bassEnergy * 0.055;
+        standardArtworkBox.style.transform = `scale(${pulseScale.toFixed(3)})`;
+
+        const barCount = 34;
+        const gap = 3;
+        const totalW = cw - 24;
+        const barW = (totalW - (barCount - 1) * gap) / barCount;
+
+        for (let i = 0; i < barCount; i++) {
+          let val = 0.08;
+          if (analyserNode && freqData && playing) {
+            const idx = Math.min(freqData.length - 1, Math.floor((i / barCount) * 44));
+            val = Math.max(0.08, freqData[idx] / 255);
+          } else {
+            val = 0.08 + 0.04 * Math.sin(now * 0.004 + i * 0.4);
+          }
+
+          const barH = val * (ch - 18);
+          const x = 12 + i * (barW + gap);
+          const y = ch - barH - 6;
+
+          const barGrad = aveeLiveCtx.createLinearGradient(0, y, 0, ch);
+          barGrad.addColorStop(0, "#38bdf8");
+          barGrad.addColorStop(1, "#ffffff");
+          aveeLiveCtx.fillStyle = barGrad;
+
+          aveeLiveCtx.beginPath();
+          aveeLiveCtx.roundRect(x, y, barW, barH, 3);
+          aveeLiveCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(updateVisualAnimations);
+    }
+    requestAnimationFrame(updateVisualAnimations);
+
+    // =========================================================
+    // 11. UPLOAD SOUND & COVER (FOTO / VIDEO)
+    // =========================================================
+    function formatTime(sec) {
+      if (!isFinite(sec) || isNaN(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimeDisplay() {
+      const cur = audioPlayer.currentTime || 0;
+      const dur = audioPlayer.duration || 0;
+      const rem = Math.max(0, dur - cur);
+
+      currentTimeDisplay.textContent = formatTime(cur);
+      remainingTimeDisplay.textContent = `-${formatTime(rem)}`;
+
+      const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    progressTrack.addEventListener("click", (e) => {
+      if (!audioPlayer.duration) return;
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioPlayer.currentTime = ratio * audioPlayer.duration;
+      updateTimeDisplay();
+    });
+
+    audioFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl = URL.createObjectURL(file);
+
+      const cleanTitle = file.name.replace(/\.[^/.]+$/, "");
+      songTitleDisplay.textContent = cleanTitle;
+      inputSongTitle.value = cleanTitle;
+
+      audioPlayer.src = currentAudioUrl;
+      audioPlayer.volume = Number(volumeSlider.value);
+      applyAudioFx();
+
+      initAudioEngine();
+      audioPlayer.play()
+        .then(() => {
+          updatePlayPauseUI(true);
+          showToast("Sound berhasil dimuat");
+        })
+        .catch(() => {
+          updatePlayPauseUI(false);
+          showToast("Sound siap, tekan tombol Play");
+        });
+
+      audioFileInput.value = "";
+    });
+
+    coverFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const url = URL.createObjectURL(file);
+      const isVid = file.type.startsWith("video/");
+
+      if (isVid) {
+        coverType = "video";
+        [coverImage, bgBlurImage, vinylCoverImg, cassetteBgImg].forEach((el) => el.classList.add("hidden"));
+        [coverVideo, bgBlurVideo, vinylCoverVid, cassetteBgVid].forEach((el) => {
+          el.classList.remove("hidden");
+          el.src = url;
+          el.play().catch(() => {});
+        });
+        showToast("Cover video diterapkan");
+      } else {
+        coverType = "image";
+        [coverVideo, bgBlurVideo, vinylCoverVid, cassetteBgVid].forEach((el) => {
+          el.pause();
+          el.classList.add("hidden");
+        });
+        [coverImage, bgBlurImage, vinylCoverImg, cassetteBgImg].forEach((el) => {
+          el.classList.remove("hidden");
+          el.src = url;
+        });
+        showToast("Cover foto diterapkan");
+      }
+
+      coverFileInput.value = "";
+    });
+
+    // =========================================================
+    // 12. KONTROL PLAY/PAUSE, LOOP & STUDIO EQ
+    // =========================================================
+    function updatePlayPauseUI(playing) {
+      if (playing) {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+        if (coverType === "video") {
+          [coverVideo, bgBlurVideo, vinylCoverVid, cassetteBgVid].forEach((v) => v.play().catch(() => {}));
+        }
+      } else {
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+        if (coverType === "video") {
+          [coverVideo, bgBlurVideo, vinylCoverVid, cassetteBgVid].forEach((v) => v.pause());
+        }
+      }
+    }
+
+    function updateLoopUI() {
+      audioPlayer.loop = isLooping;
+      if (isLooping) {
+        dockLoopBtn.classList.remove("bg-white/10", "hover:bg-white/15", "text-white/80");
+        dockLoopBtn.classList.add("bg-emerald-500", "text-neutral-950", "font-bold");
+        dockLoopText.textContent = "Ulang: ON";
+
+        modalLoopToggleBtn.classList.remove("bg-white/10", "text-white/80");
+        modalLoopToggleBtn.classList.add("bg-emerald-500", "text-neutral-950");
+        modalLoopStateText.textContent = "ON";
+        modalLoopDesc.textContent = "Aktif (Sound mengulang otomatis)";
+      } else {
+        dockLoopBtn.classList.remove("bg-emerald-500", "text-neutral-950", "font-bold");
+        dockLoopBtn.classList.add("bg-white/10", "hover:bg-white/15", "text-white/80");
+        dockLoopText.textContent = "Ulang: OFF";
+
+        modalLoopToggleBtn.classList.remove("bg-emerald-500", "text-neutral-950");
+        modalLoopToggleBtn.classList.add("bg-white/10", "text-white/80");
+        modalLoopStateText.textContent = "OFF";
+        modalLoopDesc.textContent = "Mati (Berhenti saat lagu selesai)";
+      }
+    }
+
+    function toggleLoopSound() {
+      isLooping = !isLooping;
+      updateLoopUI();
+      showToast(isLooping ? "Ulang Sound: ON" : "Ulang Sound: OFF");
+    }
+
+    dockLoopBtn.addEventListener("click", toggleLoopSound);
+    modalLoopToggleBtn.addEventListener("click", toggleLoopSound);
+    updateLoopUI();
+
+    playPauseBtn.addEventListener("click", () => {
+      if (!audioPlayer.src) {
+        showToast("Upload sound terlebih dahulu");
+        return;
+      }
+      initAudioEngine();
+      if (audioPlayer.paused) {
+        audioPlayer.play().then(() => updatePlayPauseUI(true)).catch(() => {});
+      } else {
+        audioPlayer.pause();
+        updatePlayPauseUI(false);
+      }
+    });
+
+    rewindBtn.addEventListener("click", () => {
+      audioPlayer.currentTime = Math.max(0, (audioPlayer.currentTime || 0) - 10);
+      updateTimeDisplay();
+    });
+
+    forwardBtn.addEventListener("click", () => {
+      if (!audioPlayer.duration) return;
+      audioPlayer.currentTime = Math.min(audioPlayer.duration, (audioPlayer.currentTime || 0) + 10);
+      updateTimeDisplay();
+    });
+
+    airplayBtn.addEventListener("click", () => {
+      const label = deviceLabelDisplay.textContent || "Perangkat Aktif";
+      showToast(`Output Audio: ${label}`);
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      audioPlayer.volume = Number(volumeSlider.value);
+    });
+
+    audioPlayer.addEventListener("loadedmetadata", () => {
+      updateTimeDisplay();
+      applyAudioFx();
+    });
+    audioPlayer.addEventListener("timeupdate", updateTimeDisplay);
+    audioPlayer.addEventListener("play", () => updatePlayPauseUI(true));
+    audioPlayer.addEventListener("pause", () => updatePlayPauseUI(false));
+    audioPlayer.addEventListener("ended", () => {
+      if (isLooping) {
+        audioPlayer.currentTime = 0;
+        audioPlayer.play().then(() => updatePlayPauseUI(true)).catch(() => {});
+      } else {
+        updatePlayPauseUI(false);
+      }
+    });
+
+    openStudioBtn.addEventListener("click", () => {
+      studioModal.classList.remove("hidden");
+      studioModal.classList.add("flex");
+    });
+
+    closeStudioBtn.addEventListener("click", () => {
+      studioModal.classList.add("hidden");
+      studioModal.classList.remove("flex");
+    });
+
+    function setSpeed(val) {
+      playbackSpeed = parseFloat(val);
+      speedSlider.value = playbackSpeed;
+      speedValueText.textContent = `${playbackSpeed.toFixed(2)}x`;
+      applyAudioFx();
+    }
+
+    speedSlider.addEventListener("input", () => setSpeed(speedSlider.value));
+    speedPresetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setSpeed(btn.getAttribute("data-speed")));
+    });
+
+    togglePitchBtn.addEventListener("click", () => {
+      preservePitch = !preservePitch;
+      togglePitchBtn.textContent = preservePitch ? "Pitch: Natural" : "Pitch: Slowed FX";
+      applyAudioFx();
+    });
+
+    bassSlider.addEventListener("input", () => {
+      initAudioEngine();
+      const val = Number(bassSlider.value);
+      bassValueText.textContent = `${val > 0 ? "+" : ""}${val} dB`;
+      applyAudioFx();
+    });
+
+    trebleSlider.addEventListener("input", () => {
+      initAudioEngine();
+      const val = Number(trebleSlider.value);
+      trebleValueText.textContent = `${val > 0 ? "+" : ""}${val} dB`;
+      applyAudioFx();
+    });
+
+    resetEqBtn.addEventListener("click", () => {
+      setSpeed(1.0);
+      preservePitch = true;
+      togglePitchBtn.textContent = "Pitch: Natural";
+      bassSlider.value = 0;
+      trebleSlider.value = 0;
+      bassValueText.textContent = "0 dB";
+      trebleValueText.textContent = "0 dB";
+      applyAudioFx();
+      showToast("Speed & Equalizer direset");
+    });
+
+    downloadAudioBtn.addEventListener("click", () => {
+      if (!currentAudioUrl) {
+        showToast("Belum ada file sound yang diupload");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = currentAudioUrl;
+      const safeName = (songTitleDisplay.textContent || "tosky-sound").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      a.download = `${safeName}.mp3`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("Mengunduh file audio...");
+    });
+
+    // =========================================================
+    // 13. RENDER & DOWNLOAD VIDEO 9:16 (MENDUKUNG KE-7 TEMA + AUDIO MULUS)
+    // =========================================================
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawCoverCropped(ctx, media, x, y, w, h) {
+      const mw = media.videoWidth || media.naturalWidth || 600;
+      const mh = media.videoHeight || media.naturalHeight || 600;
+      if (!mw || !mh) return;
+      const scale = Math.max(w / mw, h / mh);
+      const dw = mw * scale;
+      const dh = mh * scale;
+      ctx.drawImage(media, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    }
+
+    function drawCanvasBrandIcon(ctx, brandId, x, y, fgColor) {
+      const brand = PHONE_BRANDS.find((b) => b.id === brandId);
+      if (!brand || brandId === "none") return 0;
+
+      ctx.save();
+      ctx.fillStyle = fgColor;
+      ctx.strokeStyle = fgColor;
+
+      if (brandId === "iphone") {
+        ctx.translate(x, y - 17);
+        ctx.scale(0.85, 0.85);
+        const p = new Path2D("M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.02 2.97 1.07.08 2.17-.53 2.84-1.34z");
+        ctx.fill(p);
+        ctx.restore();
+        return 26;
+      }
+
+      const tag = brand.badgeText || brand.name.slice(0, 2).toUpperCase();
+      ctx.font = "800 12px Inter, sans-serif";
+      const tagW = Math.max(22, ctx.measureText(tag).width + 10);
+      drawRoundedRect(ctx, x, y - 15, tagW, 18, 4);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillText(tag, x + tagW / 2, y - 2);
+      ctx.restore();
+      return tagW + 8;
+    }
+
+    function fitCanvasText(ctx, text, maxWidth) {
+      let str = text;
+      while (ctx.measureText(str).width > maxWidth && str.length > 3) {
+        str = str.slice(0, -1);
+      }
+      if (str !== text) str += "…";
+      return str;
+    }
+
+    let activeRecorder = null;
+    let renderAnimId = null;
+
+    cancelRenderBtn.addEventListener("click", () => {
+      if (activeRecorder && activeRecorder.state === "recording") {
+        activeRecorder.stop();
+      }
+    });
+
+    exportVideoBtn.addEventListener("click", async () => {
+      if (isExporting) return;
+
+      if (!audioPlayer.src) {
+        showToast("Upload sound terlebih dahulu sebelum download video");
+        return;
+      }
+
+      if (typeof MediaRecorder === "undefined") {
+        showToast("Browser ini tidak mendukung perekaman video");
+        return;
+      }
+
+      isExporting = true;
+      initAudioEngine();
+
+      // Pra-render gambar latar blur terpisah agar rendering 30fps super ringan & audio 100% mulus tanpa patah-patah
+      const blurCacheCanvas = document.createElement("canvas");
+      blurCacheCanvas.width = 360;
+      blurCacheCanvas.height = 640;
+      const bCtx = blurCacheCanvas.getContext("2d");
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 1280;
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const prevLoopState = isLooping;
+      audioPlayer.loop = false;
+      audioPlayer.currentTime = 0;
+
+      if (coverType === "video") {
+        coverVideo.currentTime = 0;
+        coverVideo.play().catch(() => {});
+      }
+
+      try {
+        await audioPlayer.play();
+        updatePlayPauseUI(true);
+      } catch (err) {
+        isExporting = false;
+        audioPlayer.loop = prevLoopState;
+        showToast("Gagal memulai sound untuk render video");
+        return;
+      }
+
+      const mimeTypes = [
+        "video/mp4;codecs=avc1,mp4a.40.2",
+        "video/mp4",
+        "video/webm;codecs=vp8,opus",
+        "video/webm;codecs=vp9,opus",
+        "video/webm"
+      ];
+      const selectedMime = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      const fileExt = selectedMime.includes("mp4") ? "mp4" : "webm";
+
+      const canvasStream = canvas.captureStream(30);
+      const combinedStream = new MediaStream();
+      canvasStream.getVideoTracks().forEach((t) => combinedStream.addTrack(t));
+      if (recordDestNode && recordDestNode.stream) {
+        recordDestNode.stream.getAudioTracks().forEach((t) => combinedStream.addTrack(t));
+      }
+
+      const chunks = [];
+      const recOptions = {
+        videoBitsPerSecond: 4000000,
+        audioBitsPerSecond: 192000
+      };
+      if (selectedMime) recOptions.mimeType = selectedMime;
+
+      try {
+        activeRecorder = new MediaRecorder(combinedStream, recOptions);
+      } catch (e) {
+        activeRecorder = new MediaRecorder(combinedStream);
+      }
+
+      activeRecorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      activeRecorder.onstop = () => {
+        cancelAnimationFrame(renderAnimId);
+        renderOverlay.classList.add("hidden");
+        renderOverlay.classList.remove("flex");
+        isExporting = false;
+        audioPlayer.loop = prevLoopState;
+        audioPlayer.pause();
+        updatePlayPauseUI(false);
+
+        if (chunks.length > 0) {
+          const blob = new Blob(chunks, { type: selectedMime || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const safeTitle = (songTitleDisplay.textContent || "tosky-player")
+            .trim()
+            .replace(/[^a-zA-Z0-9_-]/g, "_");
+          a.href = url;
+          a.download = `${safeTitle}_${currentThemeId}.${fileExt}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("Video berhasil diunduh dengan audio mulus!");
+        }
+      };
+
+      renderOverlay.classList.remove("hidden");
+      renderOverlay.classList.add("flex");
+      renderProgressFill.style.width = "0%";
+
+      // Gunakan timeslice 500ms agar buffer audio/video stabil & anti patah-patah
+      activeRecorder.start(500);
+
+      let lastRenderTs = performance.now();
+      let exportSpinAngle = 0;
+
+      function renderFrame(now) {
+        if (!isExporting) return;
+
+        const dt = Math.min(0.05, (now - lastRenderTs) / 1000);
+        lastRenderTs = now;
+        exportSpinAngle = (exportSpinAngle + dt * 55 * playbackSpeed) % 360;
+
+        const W = 720;
+        const H = 1280;
+        const activeMedia = coverType === "video" ? coverVideo : coverImage;
+        const isLightTheme = currentThemeId === "ios-light";
+
+        // 1. Render Latar Blur Ringan
+        bCtx.save();
+        bCtx.fillStyle = isLightTheme ? "#e5e5ea" : "#121214";
+        bCtx.fillRect(0, 0, 360, 640);
+        if ("filter" in bCtx) {
+          bCtx.filter = isLightTheme
+            ? "blur(26px) brightness(0.88) saturate(1.25)"
+            : "blur(26px) brightness(0.55) saturate(1.25)";
+        }
+        drawCoverCropped(bCtx, activeMedia, -40, -40, 440, 720);
+        bCtx.restore();
+        ctx.drawImage(blurCacheCanvas, 0, 0, W, H);
+
+        ctx.fillStyle = isLightTheme ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.22)";
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Kartu Widget Tengah Berjarak Aman dari Tepi
+        const cardW = 590;
+        const cardH = 910;
+        const cardX = (W - cardW) / 2;
+        const cardY = (H - cardH) / 2;
+        const cardRadius = currentThemeId === "spotify" || currentThemeId === "cassette" ? 44 : 68;
+
+        if (currentThemeId !== "minimal") {
+          ctx.save();
+          ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+          ctx.shadowBlur = 55;
+          ctx.shadowOffsetY = 24;
+          drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
+
+          if (isLightTheme) {
+            ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
+          } else if (currentThemeId === "spotify") {
+            ctx.fillStyle = "rgba(18, 18, 21, 0.94)";
+          } else if (currentThemeId === "cassette") {
+            ctx.fillStyle = "rgba(26, 23, 21, 0.93)";
+          } else if (currentThemeId === "avee") {
+            ctx.fillStyle = "rgba(13, 14, 18, 0.87)";
+          } else {
+            ctx.fillStyle = "rgba(20, 20, 23, 0.88)";
+          }
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
+          ctx.strokeStyle = isLightTheme
+            ? "rgba(255, 255, 255, 0.9)"
+            : currentThemeId === "spotify"
+              ? "rgba(29, 185, 84, 0.35)"
+              : currentThemeId === "avee"
+                ? "rgba(56, 189, 248, 0.32)"
+                : "rgba(255, 255, 255, 0.09)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const primaryFg = isLightTheme ? "#111113" : currentThemeId === "cassette" ? "#f5f0e6" : "#ffffff";
+        const secondaryFg = isLightTheme ? "rgba(17, 17, 19, 0.58)" : "rgba(255, 255, 255, 0.56)";
+        const accentColor = currentThemeId === "spotify" ? "#1DB954" : isLightTheme ? "rgba(17, 17, 19, 0.85)" : "rgba(255, 255, 255, 0.88)";
+
+        // 3. Area Artwork Sesuai Tema
+        const pad = 44;
+        const artSize = cardW - pad * 2;
+        const artX = cardX + pad;
+        const artY = cardY + pad;
+
+        if (currentThemeId === "vinyl") {
+          // Render Piringan Hitam Berputar
+          const cx = artX + artSize / 2;
+          const cy = artY + artSize / 2;
+          const discR = artSize * 0.45;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((exportSpinAngle * Math.PI) / 180);
+
+          ctx.beginPath();
+          ctx.arc(0, 0, discR, 0, Math.PI * 2);
+          ctx.fillStyle = "#111113";
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "rgba(255,255,255,0.1)";
+          ctx.stroke();
+
+          // Alur piringan
+          for (let r = discR * 0.6; r < discR * 0.94; r += 12) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(255,255,255,0.06)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          // Label bulat tengah
+          const innerR = discR * 0.54;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+          ctx.clip();
+          drawCoverCropped(ctx, activeMedia, -innerR, -innerR, innerR * 2, innerR * 2);
+          ctx.restore();
+
+          // Lubang tengah
+          ctx.beginPath();
+          ctx.arc(0, 0, 12, 0, Math.PI * 2);
+          ctx.fillStyle = "#09090b";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.3)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        } else if (currentThemeId === "cassette") {
+          // Render Kaset Pita Retro
+          const casY = artY + 75;
+          const casH = 340;
+          ctx.save();
+          drawRoundedRect(ctx, artX, casY, artSize, casH, 26);
+          ctx.clip();
+          ctx.fillStyle = "#181513";
+          ctx.fillRect(artX, casY, artSize, casH);
+          ctx.globalAlpha = 0.3;
+          drawCoverCropped(ctx, activeMedia, artX, casY, artSize, casH);
+          ctx.globalAlpha = 1;
+
+          // Label krem atas
+          drawRoundedRect(ctx, artX + 22, casY + 22, artSize - 44, 42, 10);
+          ctx.fillStyle = "rgba(254, 243, 199, 0.92)";
+          ctx.fill();
+          ctx.fillStyle = "#171717";
+          ctx.font = "800 16px Inter, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("SIDE A • STEREO", artX + 38, casY + 49);
+          ctx.textAlign = "right";
+          ctx.fillText("90 MIN", artX + artSize - 38, casY + 49);
+
+          // Jendela gulungan pita tengah
+          const winW = artSize * 0.8;
+          const winH = 110;
+          const winX = artX + (artSize - winW) / 2;
+          const winY = casY + 115;
+          drawRoundedRect(ctx, winX, winY, winW, winH, 18);
+          ctx.fillStyle = "rgba(10, 10, 12, 0.92)";
+          ctx.fill();
+
+          [winX + 85, winX + winW - 85].forEach((rx) => {
+            ctx.save();
+            ctx.translate(rx, winY + winH / 2);
+            ctx.rotate(((exportSpinAngle * 1.4) * Math.PI) / 180);
+            ctx.beginPath();
+            ctx.arc(0, 0, 32, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(253, 230, 138, 0.85)";
+            ctx.lineWidth = 4;
+            ctx.setLineDash([8, 6]);
+            ctx.stroke();
+            ctx.restore();
+          });
+          ctx.restore();
+        } else {
+          // Artwork Kotak Persegi (iOS Dark, iOS Light, Spotify, Minimal, Avee)
+          let bassEnergy = 0;
+          if (currentThemeId === "avee" && analyserNode && freqData) {
+            analyserNode.getByteFrequencyData(freqData);
+            for (let b = 0; b < 6; b++) bassEnergy += freqData[b];
+            bassEnergy = bassEnergy / (6 * 255);
+          }
+
+          ctx.save();
+          drawRoundedRect(ctx, artX, artY, artSize, artSize, 38);
+          ctx.clip();
+
+          const zoom = currentThemeId === "avee" ? 1 + bassEnergy * 0.055 : 1;
+          const zw = artSize * zoom;
+          const zh = artSize * zoom;
+          drawCoverCropped(ctx, activeMedia, artX - (zw - artSize) / 2, artY - (zh - artSize) / 2, zw, zh);
+
+          // Render Spektrum Gelombang Suara Avee Player di bagian bawah cover
+          if (currentThemeId === "avee") {
+            const specH = 165;
+            const specY = artY + artSize - specH;
+            const gSpec = ctx.createLinearGradient(0, specY, 0, artY + artSize);
+            gSpec.addColorStop(0, "rgba(0,0,0,0)");
+            gSpec.addColorStop(1, "rgba(0,0,0,0.82)");
+            ctx.fillStyle = gSpec;
+            ctx.fillRect(artX, specY, artSize, specH);
+
+            const barCount = 34;
+            const gap = 5;
+            const totalW = artSize - 36;
+            const barW = (totalW - (barCount - 1) * gap) / barCount;
+
+            for (let i = 0; i < barCount; i++) {
+              let val = 0.1;
+              if (analyserNode && freqData) {
+                const idx = Math.min(freqData.length - 1, Math.floor((i / barCount) * 44));
+                val = Math.max(0.1, freqData[idx] / 255);
+              }
+              const barH = val * (specH - 28);
+              const bx = artX + 18 + i * (barW + gap);
+              const by = artY + artSize - barH - 12;
+
+              const bGrad = ctx.createLinearGradient(0, by, 0, artY + artSize);
+              bGrad.addColorStop(0, "#38bdf8");
+              bGrad.addColorStop(1, "#ffffff");
+              ctx.fillStyle = bGrad;
+              drawRoundedRect(ctx, bx, by, barW, barH, 4);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        // 4. Logo Merk HP + Label Perangkat
+        const infoStartY = artY + artSize + 44;
+        if (selectedBrandId !== "none") {
+          const iconOffset = drawCanvasBrandIcon(ctx, selectedBrandId, artX, infoStartY, secondaryFg);
+          ctx.fillStyle = secondaryFg;
+          ctx.font = "500 20px Inter, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(deviceLabelDisplay.textContent || "iPhone", artX + iconOffset, infoStartY);
+        }
+
+        // 5. Nama Sound + Lencana 'E'
+        const titleText = songTitleDisplay.textContent || "Without Me";
+        ctx.fillStyle = primaryFg;
+        ctx.font = "700 32px Inter, sans-serif";
+        const maxTitleW = isExplicit ? artSize - 42 : artSize;
+        const displayTitle = fitCanvasText(ctx, titleText, maxTitleW);
+        const titleY = infoStartY + 40;
+        ctx.textAlign = "left";
+        ctx.fillText(displayTitle, artX, titleY);
+
+        if (isExplicit) {
+          const titleW = ctx.measureText(displayTitle).width;
+          const badgeX = artX + titleW + 12;
+          const badgeY = titleY - 23;
+          drawRoundedRect(ctx, badgeX, badgeY, 26, 26, 5);
+          ctx.fillStyle = primaryFg;
+          ctx.fill();
+          ctx.fillStyle = isLightTheme ? "#ffffff" : "#0a0a0a";
+          ctx.font = "800 17px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("E", badgeX + 13, badgeY + 19);
+          ctx.textAlign = "left";
+        }
+
+        // 6. Nama Artis — Nama Album
+        ctx.fillStyle = secondaryFg;
+        ctx.font = "400 26px Inter, sans-serif";
+        const subText = fitCanvasText(ctx, artistAlbumDisplay.textContent || "Artist", artSize);
+        ctx.fillText(subText, artX, titleY + 38);
+
+        // 7. Progress Bar & Waktu Berjalan
+        const barY = titleY + 76;
+        const barH = 10;
+        const cur = audioPlayer.currentTime || 0;
+        const dur = audioPlayer.duration || 1;
+        const ratio = Math.max(0, Math.min(1, cur / dur));
+
+        drawRoundedRect(ctx, artX, barY, artSize, barH, 5);
+        ctx.fillStyle = isLightTheme ? "rgba(17, 17, 19, 0.16)" : "rgba(255, 255, 255, 0.22)";
+        ctx.fill();
+
+        if (ratio > 0) {
+          drawRoundedRect(ctx, artX, barY, Math.max(10, artSize * ratio), barH, 5);
+          ctx.fillStyle = accentColor;
+          ctx.fill();
+        }
+
+        ctx.fillStyle = secondaryFg;
+        ctx.font = "500 20px Inter, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(formatTime(cur), artX, barY + 36);
+        ctx.textAlign = "right";
+        ctx.fillText(`-${formatTime(Math.max(0, dur - cur))}`, artX + artSize, barY + 36);
+
+        // 8. Tombol Kontrol Ikon (Prev, Pause, Next)
+        const ctrlY = barY + 95;
+        const centerX = W / 2;
+        ctx.fillStyle = primaryFg;
+
+        ctx.fillRect(centerX - 18, ctrlY - 24, 13, 48);
+        ctx.fillRect(centerX + 5, ctrlY - 24, 13, 48);
+
+        const prevX = centerX - 125;
+        ctx.beginPath();
+        ctx.moveTo(prevX, ctrlY);
+        ctx.lineTo(prevX + 26, ctrlY - 18);
+        ctx.lineTo(prevX + 26, ctrlY + 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(prevX - 24, ctrlY);
+        ctx.lineTo(prevX + 2, ctrlY - 18);
+        ctx.lineTo(prevX + 2, ctrlY + 18);
+        ctx.closePath();
+        ctx.fill();
+
+        const nextX = centerX + 125;
+        ctx.beginPath();
+        ctx.moveTo(nextX, ctrlY);
+        ctx.lineTo(nextX - 26, ctrlY - 18);
+        ctx.lineTo(nextX - 26, ctrlY + 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(nextX + 24, ctrlY);
+        ctx.lineTo(nextX - 2, ctrlY - 18);
+        ctx.lineTo(nextX - 2, ctrlY + 18);
+        ctx.closePath();
+        ctx.fill();
+
+        // 9. Volume Bar Bawah
+        const volY = ctrlY + 75;
+        const volBarX = artX + 36;
+        const volBarW = artSize - 72;
+        const volVal = Number(volumeSlider.value);
+
+        drawRoundedRect(ctx, volBarX, volY, volBarW, 9, 4.5);
+        ctx.fillStyle = isLightTheme ? "rgba(17, 17, 19, 0.16)" : "rgba(255, 255, 255, 0.22)";
+        ctx.fill();
+
+        drawRoundedRect(ctx, volBarX, volY, Math.max(9, volBarW * volVal), 9, 4.5);
+        ctx.fillStyle = accentColor;
+        ctx.fill();
+
+        const pct = Math.round(ratio * 100);
+        renderProgressFill.style.width = `${pct}%`;
+        renderStatusText.textContent = `Merekam latar blur & tema aktif (${pct}%)`;
+
+        if (audioPlayer.ended || cur >= dur - 0.05) {
+          if (activeRecorder && activeRecorder.state === "recording") {
+            activeRecorder.stop();
+          }
+          return;
+        }
+
+        renderAnimId = requestAnimationFrame(renderFrame);
+      }
+
+      renderAnimId = requestAnimationFrame(renderFrame);
+    });
+
+    // =========================================================
+    // 14. POP-UP UNLOCK SALURAN & WATERMARK SAMAR
+    // =========================================================
+    const unlockModal = document.getElementById("unlockModal");
+    const unlockChannelBtn = document.getElementById("unlockChannelBtn");
+    const continueBtn = document.getElementById("continueBtn");
+    const UNLOCK_KEY = "tosky_player_unlocked";
+
+    if (sessionStorage.getItem(UNLOCK_KEY) === "true") {
+      unlockModal.classList.add("hidden");
+    }
+
+    unlockChannelBtn.addEventListener("click", () => {
+      continueBtn.disabled = false;
+      continueBtn.textContent = "Lanjutkan ke Tosky Player";
+      continueBtn.classList.remove("text-white/40", "cursor-not-allowed");
+      continueBtn.classList.add("text-white", "bg-white/10", "hover:bg-white/20");
+    });
+
+    continueBtn.addEventListener("click", () => {
+      if (continueBtn.disabled) return;
+      sessionStorage.setItem(UNLOCK_KEY, "true");
+      unlockModal.classList.add("opacity-0");
+      setTimeout(() => {
+        unlockModal.classList.add("hidden");
+      }, 200);
+    });
+
+    (function () {
+      const chUrl = "https://whatsapp.com/channel/0029Vb9we7oDTkJy8NhxRh0D";
+      const ensureCredit = () => {
+        let footer = document.getElementById("base-footer");
+        let link = document.getElementById("tosky-credit");
+        if (!footer) {
+          footer = document.createElement("footer");
+          footer.id = "base-footer";
+          footer.className = "mt-4 flex items-center justify-center";
+          const main = document.querySelector("main") || document.body;
+          main.appendChild(footer);
+        }
+        if (!link || link.getAttribute("href") !== chUrl) {
+          footer.innerHTML = "";
+          link = document.createElement("a");
+          link.id = "tosky-credit";
+          link.href = chUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.title = "Base gratis oleh toskyofc";
+          link.className = "text-[10px] tracking-wide text-white/25 hover:text-white/50 transition select-none";
+          link.textContent = "• base by toskyofc";
+          footer.appendChild(link);
+        }
+      };
+      window.addEventListener("DOMContentLoaded", ensureCredit);
+      setInterval(ensureCredit, 3000);
+    })();
+
+    // Inisialisasi Awal
+    initThemeBar();
+    initBrandSelector();
+    updateArtistAlbumText();
+  </script>
+</body>
+</html>
